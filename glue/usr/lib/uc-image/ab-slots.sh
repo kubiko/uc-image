@@ -155,8 +155,8 @@ ab_disk_structure_image () {
   local role="${1}"
   local apps_slot="apps-slot-b"
   # the apps image goes to the slot the first boot takes it from: on u-boot from
-  # b, into the encrypted a. There is no encryption with grub yet, and it is
-  # used where it lies
+  # b, into the encrypted a. On grub from a, into the encrypted b with a TPM;
+  # without one it is used where it lies
   [ "${BUILDER_CONFIG["BOOTLOADER"]}" = "grub" ] && apps_slot="apps-slot-a"
   case "${role}" in
     (system-slot-a)
